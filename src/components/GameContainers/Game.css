@@ -1,0 +1,52 @@
+.condition_screen-container {
+    width: 100%;
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+.text-wrapper {
+  position: relative;
+  margin-top: 100px;
+  margin-left: 20px;
+  margin-right: 20px;
+  width: fit-content;
+  max-width: 90%;
+}
+.text-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.next-btn {
+    position: absolute;
+    bottom: 220px;
+    right: 50px;
+    width: 96px;
+    height: 50px;
+    color: black;
+}
+.condition-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+width: 99%;
+  text-align: center;
+  font-size: 16px;
+  margin: 0;
+  color: white;
+}
+.hr-animation {
+    width:100%;
+    z-index: 0;
+}
+.boss-animation {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 288px;
+  pointer-events: none;
+}

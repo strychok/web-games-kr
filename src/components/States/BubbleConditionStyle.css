@@ -1,0 +1,21 @@
+@keyframes floatSideScale {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  25% {
+    transform: translateX(-25px) scale(1.1);
+  }
+  50% {
+    transform: translateX(0) scale(1);
+  }
+  75% {
+    transform: translateX(25px) scale(1.1);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+.bubble-demo {
+    animation: floatSideScale 2.5s ease-in-out infinite;
+    transform-origin: center;
+}

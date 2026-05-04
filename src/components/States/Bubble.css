@@ -1,0 +1,67 @@
+.bubble-game-container {
+  position: relative;
+  width: 100%;
+  min-width: 390px;
+  /* max-width: 450px; */
+  height: 100dvh;
+  /* min-height: 800px; */
+  max-height: 950px;
+  margin: 0 auto;
+  background: #6796ca;
+  overflow: hidden;
+}
+
+.bubble-ui {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+}
+
+.bubble-game-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.circle {
+  position: absolute;
+  cursor: grab;
+}
+
+.score-display {
+  color: #fff;
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+/* .timer-container {
+  width: 100%;
+  height: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.timer-mask {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  transition: width 0.3s linear;
+}
+
+.timer-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */

@@ -1,0 +1,86 @@
+@font-face {
+  font-family: 'MyFont';
+  src: url(../../../font.otf) format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+.character-wrapper {
+    position: relative;
+    display: flex;
+    /* align-items: flex-end; */
+    margin-bottom: 0px;
+    /* width: 100%;
+    height: 100%; */
+}
+.character {
+  /* position: absolute; */
+}
+.character_and_controls {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  /* align-items: flex-end; */
+}
+.swipe-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 96px;
+  opacity: 0;
+}
+
+.arrow.left {
+  left: 100px;
+}
+
+.arrow.right {
+  right: 100px;
+}
+
+.exp-label {
+  width: 100%;
+  height: 20%;
+  position: absolute;
+  bottom: 2%;
+  /* left: 25%; */
+  /* transform: translateX(-50%); */
+  /* display: flex;
+  justify-content: flex-end;
+  align-items: center; */
+  /* padding-right: 100px; */
+
+  background-image: url("tablewhitesm.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: rgb(0, 0, 0);
+  white-space: nowrap;
+}
+.table_text {
+  font-family: "MyFont";
+  position: absolute;
+  right: 55px;
+  bottom: 16px;
+  font-size: 28px;
+}
+.real {
+  background-image: url("tableGreensm.png");
+}
+@media (max-width: 450px) {
+  /* .main {
+    width: 100%;
+    height: 100%;
+
+  } */
+/* 
+  .direction-btn {
+    visibility: hidden;
+  } */
+}

@@ -1,0 +1,53 @@
+/* .timer-container {
+  width: 200px;
+  height: 20px;
+  position: relative;
+  overflow: hidden;
+  background: #333;
+} */
+
+.timer-bar {
+  height: 100%;
+
+  background-image: url('./progress.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: width 1s linear;
+}
+
+.timer-text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: 0;
+  left: 0;
+  /* color: white; */
+  font-size: 12px;
+}
+.timer-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 250px;
+  height: 50px;
+  background: #3c4b43;
+  /* border: inset #12231a 6px solid; */
+  overflow: hidden;
+  position: relative;
+}
+
+.timer-mask {
+  background-color: #12231a;
+  border-right: #c2b9a8 6px solid;
+  height: 100%;
+  overflow: hidden;
+  transition: width 1s linear;
+}
+
+.timer-image {
+  margin: 10px;
+  height: 30px;
+  width: 230px;
+  object-fit: cover;
+  display: block;
+}

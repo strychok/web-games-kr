@@ -1,0 +1,69 @@
+.score-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 100%;
+    color: #03160c;
+}
+
+.score-text {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: #03160c;
+}
+.score-text-container {
+    display: flex;
+    justify-content: center;
+}
+
+.flame_image-wrapper {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    left: 230px;
+    top:10px;
+}
+.score-header {
+    font-size: 30px ;
+}
+.quota-text-container {
+    margin-top: 10px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.flame_image {
+    position: absolute;
+    bottom: -60px;
+    left:-70px;
+    z-index: 0;
+    animation: flamePulse 1.6s ease-in-out infinite;
+    transform-origin: center;
+}
+.combo-text {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes flamePulse {
+    0% {
+        transform: scale(1) rotate(-2deg);
+    }
+    20% {
+        transform: scale(1.08) rotate(2deg);
+    }
+    40% {
+        transform: scale(1.15) rotate(-3deg);
+    }
+    60% {
+        transform: scale(1.12) rotate(3deg);
+    }
+    80% {
+        transform: scale(1.05) rotate(-2deg);
+    }
+    100% {
+        transform: scale(1) rotate(2deg);
+    }
+}
