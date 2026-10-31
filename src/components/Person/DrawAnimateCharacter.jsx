@@ -1,7 +1,6 @@
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 import "./DrawAnimateCharacterStyle.css";
 import { useState } from "react";
-import SwipeButton from "../UI/Button";
 
 export function DrawAnimateCharacter({ sprite, move, direction, exp, is_lie, fake_exp, handleSwipe }) {
   const [revealed, setRevealed] = useState(false);

@@ -12,6 +12,15 @@ export function playSound(name) {
   const sound = sounds[name];
   if (!sound) return;
 
-  sound.currentTime = 0;
-  sound.play();
+  try {
+    sound.currentTime = 0;
+    const playPromise = sound.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        // Suppress browser autoplay / interruption errors
+      });
+    }
+  } catch (err) {
+    // Suppress synchronous audio errors
+  }
 }

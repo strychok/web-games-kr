@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import Block from "../States/BlockTest";
 import useGameLoop from "../useGameLogic";
 import "./TestStyle.css";
-import { EndGameScreen } from "../States/EndGameScreen";
 import { playSound } from "../SoundProvider";
 
 const BLOCK_HEIGHT = 48;
@@ -10,7 +9,7 @@ const MIN_SPEED = 4;
 const MAX_SPEED = 6;
 const BUG_LEVELS = [5, 10, 15];
 
-export default function TowerGameContainer({endgameFunction}) {
+export default function TowerGameContainer({ endgameFunction }) {
   const containerRef = useRef(null);
   const getGameWidth = () => containerRef.current?.offsetWidth || 390;
 
@@ -36,46 +35,43 @@ export default function TowerGameContainer({endgameFunction}) {
 
   const [running, setRunning] = useState(true);
   const [fixedBugs, setFixedBugs] = useState([false, false, false]);
-  const [score, setScore] = useState(0);
 
-  const getFixedBugsCount = () => fixedBugs.filter(Boolean).length;
+  const getFixedBugsCount = (bugs = fixedBugs) => bugs.filter(Boolean).length;
   const currentRef = useRef(current);
   currentRef.current = current;
 
   useGameLoop(() => {
     if (!running) return;
 
-    setCurrent((prev) => {
-      const GAME_WIDTH = getGameWidth();
-      let nextLeft = prev.left + prev.speed * prev.dir;
+    const curr = currentRef.current;
+    const GAME_WIDTH = getGameWidth();
+    const nextLeft = curr.left + curr.speed * curr.dir;
 
-      if (nextLeft + prev.width < 0 || nextLeft > GAME_WIDTH) {
-        if (prev.type === "bad") {
-          const dir = Math.random() > 0.5 ? 1 : -1;
-          const width = prev.width;
-          const startLeft = dir === 1 ? -width : GAME_WIDTH;
+    if (nextLeft + curr.width < 0 || nextLeft > GAME_WIDTH) {
+      if (curr.type === "bad") {
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        const width = curr.width;
+        const startLeft = dir === 1 ? -width : GAME_WIDTH;
+        const newType = Math.random() < 0.6 ? "good" : "bad";
 
-          const newType = Math.random() < 0.6 ? "good" : "bad";
-
-          return {
-            ...prev,
-            left: startLeft,
-            dir,
-            type: newType,
-            text: newType === "bad" ? getErrorCode() : getRandomCode(),
-          };
-        }
-
+        setCurrent({
+          ...curr,
+          left: startLeft,
+          dir,
+          type: newType,
+          text: newType === "bad" ? getErrorCode() : getRandomCode(),
+        });
+      } else {
         setRunning(false);
         endgameFunction(getFixedBugsCount());
-        return prev;
       }
+      return;
+    }
 
-      return {
-        ...prev,
-        left: nextLeft,
-      };
-    });
+    setCurrent((prev) => ({
+      ...prev,
+      left: nextLeft,
+    }));
   });
 
   const placeBlock = () => {
@@ -94,7 +90,6 @@ export default function TowerGameContainer({endgameFunction}) {
 
     const left = Math.max(curr.left, last.left);
     const right = Math.min(curr.left + curr.width, last.left + last.width);
-
     const overlap = right - left;
 
     if (overlap <= 0) {
@@ -112,37 +107,35 @@ export default function TowerGameContainer({endgameFunction}) {
       text: curr.text,
     };
 
-    setBlocks((prev) => {
-      const updated = [...prev, newBlock];
-      const newHeight = updated.length;
+    const updatedBlocks = [...blocks, newBlock];
+    const newHeight = updatedBlocks.length;
+    const updatedBugs = [...fixedBugs];
+    let newlyFixed = false;
 
-      setFixedBugs((prevBugs) => {
-        const updatedBugs = [...prevBugs];
-
-        BUG_LEVELS.forEach((level, index) => {
-          if (newHeight >= level && !updatedBugs[index]) {
-            updatedBugs[index] = true;
-            setScore((s) => s + 1);
-            playSound("positive");
-          }
-        });
-
-        const fixedCount = updatedBugs.filter(Boolean).length;
-
-        if (fixedCount === 3) {
-          endgameFunction(fixedCount);
-        }
-
-        return updatedBugs;
-      });
-
-      return updated;
+    BUG_LEVELS.forEach((level, index) => {
+      if (newHeight >= level && !updatedBugs[index]) {
+        updatedBugs[index] = true;
+        newlyFixed = true;
+      }
     });
+
+    if (newlyFixed) {
+      playSound("positive");
+    }
+
+    setBlocks(updatedBlocks);
+    setFixedBugs(updatedBugs);
+
+    const fixedCount = updatedBugs.filter(Boolean).length;
+    if (fixedCount === 3) {
+      setRunning(false);
+      endgameFunction(fixedCount);
+      return;
+    }
 
     const GAME_WIDTH = getGameWidth();
     const dir = Math.random() > 0.5 ? 1 : -1;
     const type = Math.random() < 0.7 ? "good" : "bad";
-
     const startLeft = dir === 1 ? -overlap : GAME_WIDTH;
 
     setCurrent({

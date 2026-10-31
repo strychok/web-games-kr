@@ -1,84 +1,85 @@
-import GameContainer from "../States/GameContainer copy";
+import GameContainer from "../States/GameContainer";
 import { useState } from "react";
 import { StartScreen } from "../States/StartScreen";
 import { ConditionScreen } from "../States/ConditionScreen";
 import { GenerateCondition } from "../gameEngine";
-import { EndGameScreen } from "../States/EndGameScreen";
-import "./Game.css"
-// import Game from "../States/BubbleGameContainer";
+import "./Game.css";
 
-export function HrGame({exitToMenu, checkPlayed}){
-    const [score, setScore] = useState(0);
-    const [hrTimeout, setHrTimeout] = useState(false);
-    const STATES = {
-    START: "start",
-    CONDITION: "condition",
-    GAME: "game",
-    END: "end",
-    WIN: "win"
-    };
-    const [condition, setCondition] = useState(0);
-    
-    const [gameState, setGameState] = useState(STATES.START);
-    const [level, setLevel] = useState(1);
-    console.log(gameState);
+const STATES = {
+  START: "start",
+  CONDITION: "condition",
+  GAME: "game",
+  END: "end",
+  WIN: "win"
+};
 
-    function RestartGame() {
-    const nextLevel = level;
+export function HrGame({ exitToMenu, checkPlayed }) {
+  const [score, setScore] = useState(0);
+  const [hrTimeout, setHrTimeout] = useState(false);
+  const [condition, setCondition] = useState(() => GenerateCondition({ level: 1, game: "hr" }));
+  const [gameState, setGameState] = useState(STATES.START);
+  const [level, setLevel] = useState(1);
 
-    setLevel(nextLevel);
-    setCondition(GenerateCondition({ level: nextLevel, game: "hr" }));
+  function RestartGame() {
+    setScore(0);
+    setHrTimeout(false);
+    setLevel(1);
+    setCondition(GenerateCondition({ level: 1, game: "hr" }));
     setGameState(STATES.CONDITION);
-    }
+  }
 
-    function StartGame() {
-    setCondition(GenerateCondition({level, game:"hr"}));
+  function StartGame() {
+    setCondition(GenerateCondition({ level, game: "hr" }));
     setGameState(STATES.CONDITION);
-    }
+  }
 
-    function StartRound() {
+  function StartRound() {
     setGameState(STATES.GAME);
     checkPlayed(1);
-    console.log(checkPlayed);
-    }
+  }
 
-    function EndGame(rating, hrTimeout) {
+  function EndGame(rating, hrTimeoutFlag = false) {
     setScore(rating);
-    console.log(rating, score);
-    setHrTimeout(hrTimeout);
+    setHrTimeout(hrTimeoutFlag);
     setGameState(STATES.END);
-    }
-    function WinGame(){
-    setGameState(STATES.WIN)
-    }
+  }
 
-    return (
-  <div className="game">
+  function WinGame(rating) {
+    setScore(rating);
+    setGameState(STATES.WIN);
+  }
 
-    {gameState === "start" && (
-      <StartScreen onClick={StartGame} onMenu={exitToMenu} game={"hr"}/>
-    )}
+  return (
+    <div className="game">
+      {gameState === STATES.START && (
+        <StartScreen onClick={StartGame} onMenu={exitToMenu} game="hr" />
+      )}
 
-    {gameState === "condition" && (
-      <ConditionScreen
-        level={condition}
-        roundFunction={StartRound}
-        game={"hr"}
-      />
-    )}
+      {gameState === STATES.CONDITION && (
+        <ConditionScreen
+          level={condition}
+          roundFunction={StartRound}
+          game="hr"
+        />
+      )}
 
-    {gameState === "game" && (
-      <GameContainer
-        condition={condition}
-        endgameFunction={EndGame}
-        wingameFunction={WinGame}
-      />
-    )}
+      {gameState === STATES.GAME && (
+        <GameContainer
+          condition={condition}
+          endgameFunction={EndGame}
+          wingameFunction={WinGame}
+        />
+      )}
 
-    {gameState === "end" && (
-    <StartScreen onClick={RestartGame} score={score} hrTimeout={hrTimeout} onMenu={exitToMenu} game={"hr"}/>
-    )}
-
-  </div>
-);
+      {(gameState === STATES.END || gameState === STATES.WIN) && (
+        <StartScreen
+          onClick={RestartGame}
+          score={score}
+          hrTimeout={hrTimeout}
+          onMenu={exitToMenu}
+          game="hr"
+        />
+      )}
+    </div>
+  );
 }

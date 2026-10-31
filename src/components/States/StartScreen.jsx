@@ -30,40 +30,25 @@ useEffect(() => {
 
   return (
     <div className="menu-screen">
-        <div className="moving-bg"></div>
-        {score != null && (
+      <div className="moving-bg"></div>
+      {score != null && (
         <div className="text-wrapper">
-            <img src="/sprites/blueback.png" className="text-bg" />
-            <div className="condition-text score-block">
-                <span className="">Cчет: {score}</span>
-                {bestScore != null && <span>Рекорд: {bestScore}</span>}
-            </div>
+          <img src="/sprites/blueback.png" className="text-bg" alt="score background" />
+          <div className="condition-text score-block">
+            <span>{hrTimeout ? "Время вышло!" : `Счет: ${score}`}</span>
+            {bestScore != null && <span>Рекорд: {bestScore}</span>}
+          </div>
         </div>
-        )}
-        {hrTimeout === true && (
-        <div className="text-wrapper">
-            <img src="/sprites/blueback.png" className="text-bg" />
-            <div className="condition-text score-block">
-                <span className="">Время вышло!</span>
-                {bestScore != null && <span>Рекорд: {bestScore}</span>}
-            </div>
-        </div>
-        )}
-      <button onClick={()=>{onClick(); playSound("positive")}} className="menu-btn">
-        <img src="/sprites/mainbutton.png"/>
-        {score != null && (
-            <span className="btn-text">Рестарт</span>
-        )}
-        {score == null && (
-            <span className="btn-text">Старт</span>
-        )}
+      )}
+      <button onClick={() => { onClick(); playSound("positive"); }} className="menu-btn">
+        <img src="/sprites/mainbutton.png" alt="button background" />
+        <span className="btn-text">{score != null ? "Рестарт" : "Старт"}</span>
       </button>
 
-      <button onClick={() => {onMenu(); playSound("click")}} className="menu-btn secondary">
-        <img src="/sprites/mainbutton.png"/>
+      <button onClick={() => { onMenu(); playSound("click"); }} className="menu-btn secondary">
+        <img src="/sprites/mainbutton.png" alt="menu button background" />
         <span className="btn-text">Главное меню</span>
       </button>
-
     </div>
   );
 }

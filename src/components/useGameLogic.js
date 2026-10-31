@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { generateCharacters, getNextIndex, isCharacterValid, generateCircles } from "./gameEngine";
-import { calculateOverlap } from "./gameEngine";
 import { playSound } from "./SoundProvider";
 
 export function useGameContainerLogic(condition) {
@@ -88,17 +87,23 @@ export const useGameLogic = (containerRef, initialTotal = 5, baseSpawn = 3) => {
 
     const height = containerRef.current.clientHeight;
     setContainerHeight(height);
-
     setCircles(generateCircles(height, initialTotal));
 
-    startSpawn(height);
+    const spawnCircles = () => {
+      setCircles((prev) => [
+        ...prev,
+        ...generateCircles(height, spawnRef.current),
+      ]);
+    };
+
+    intervalRef.current = setInterval(spawnCircles, speedRef.current);
 
     const difficultyTimer = setInterval(() => {
       speedRef.current = Math.max(1200, speedRef.current - 300);
-
       spawnRef.current = Math.min(spawnRef.current + 1, 4);
 
-      restartSpawn(height);
+      clearInterval(intervalRef.current);
+      intervalRef.current = setInterval(spawnCircles, speedRef.current);
     }, 15000);
 
     return () => {
@@ -106,20 +111,6 @@ export const useGameLogic = (containerRef, initialTotal = 5, baseSpawn = 3) => {
       clearInterval(difficultyTimer);
     };
   }, [containerRef, initialTotal, baseSpawn]);
-
-  function startSpawn(height) {
-    intervalRef.current = setInterval(() => {
-      setCircles((prev) => [
-        ...prev,
-        ...generateCircles(height, spawnRef.current),
-      ]);
-    }, speedRef.current);
-  }
-
-  function restartSpawn(height) {
-    clearInterval(intervalRef.current);
-    startSpawn(height);
-  }
 
   const removeCircle = (id, circleData) => {
     setCircles((prev) => prev.filter((c) => c.id !== id));
@@ -148,93 +139,20 @@ export const useGameLogic = (containerRef, initialTotal = 5, baseSpawn = 3) => {
   };
 };
 
-export function useProgGameLogic() {
-  const [blocks, setBlocks] = useState([
-    { x: 100, width: 200, y: 0 }
-  ]);
-
-  const [current, setCurrent] = useState({
-    x: 0,
-    width: 200,
-    direction: 1,
-  });
-
-  const [gameOver, setGameOver] = useState(false);
-
-  const speedRef = useRef(2);
-  const currentRef = useRef(current);
-
-  useEffect(() => {
-    currentRef.current = current;
-  }, [current]);
-
-  useEffect(() => {
-    if (gameOver) return;
-
-    const interval = setInterval(() => {
-      setCurrent(prev => {
-        const containerWidth = 400;
-
-        let newX = prev.x + speedRef.current * prev.direction;
-        const maxX = containerWidth - prev.width;
-
-        if (newX <= 0) return { ...prev, x: 0, direction: 1 };
-        if (newX >= maxX) return { ...prev, x: maxX, direction: -1 };
-
-        return { ...prev, x: newX };
-      });
-    }, 16);
-
-    return () => clearInterval(interval);
-  }, [gameOver]);
-
-  function placeBlock() {
-    const prev = blocks[blocks.length - 1];
-    const cur = currentRef.current;
-
-    const overlap =
-      Math.min(prev.x + prev.width, cur.x + cur.width) -
-      Math.max(prev.x, cur.x);
-
-    if (overlap <= 0) {
-      setGameOver(true);
-      return;
-    }
-
-    const newBlock = {
-      x: cur.x,
-      width: overlap,
-      y: blocks.length * 40,
-    };
-
-    setBlocks(b => [...b, newBlock]);
-
-    speedRef.current += 0.2;
-
-    setCurrent({
-      x: 0,
-      width: overlap,
-      direction: Math.random() > 0.5 ? 1 : -1,
-    });
-  }
-
-  return {
-    blocks,
-    current,
-    placeBlock,
-    gameOver,
-  };
-}
-
 export default function useGameLoop(callback) {
   const requestRef = useRef();
-
-  const loop = (time) => {
-    callback(time);
-    requestRef.current = requestAnimationFrame(loop);
-  };
+  const callbackRef = useRef(callback);
 
   useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+
+  useEffect(() => {
+    const loop = (time) => {
+      callbackRef.current?.(time);
+      requestRef.current = requestAnimationFrame(loop);
+    };
+
     requestRef.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(requestRef.current);
   }, []);

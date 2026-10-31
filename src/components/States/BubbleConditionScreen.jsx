@@ -4,10 +4,13 @@ import { StaticBubble } from "./StaticBubble";
 import "./BubbleConditionStyle.css";
 import { playSound } from "../SoundProvider";
 
+function SpriteImage({ basePath, frameCount, speed = 200, className, alt = "sprite" }) {
+  const imagePath = useSpriteAnimation(basePath, frameCount, speed);
+  return <img src={imagePath} className={className} alt={alt} />;
+}
+
 export function BubbleConditionScreen({ level, roundFunction }) {
   const { dialogue, changeText, index } = useConditionScreenLogic(level, roundFunction);
-  const starsImagePath = useSpriteAnimation("/sprites/slideAnim", 4, 200);
-  const bossAnimImagePath = useSpriteAnimation("/sprites/boss", 2, 300);
 
   const showInteractive = index === 6;
   const showBubble = index === 7;
@@ -27,33 +30,26 @@ export function BubbleConditionScreen({ level, roundFunction }) {
       <div className="moving-bg"></div>
 
       <div className="text-wrapper">
-        <img src="/sprites/blueback.png" className="text-bg" />
+        <img src="/sprites/blueback.png" className="text-bg" alt="dialogue background" />
         <div className="condition-text">
           {dialogue}
         </div>
       </div>
 
       {showInteractive && (
-        <>
-          <img src={starsImagePath} className="stars-animation" />
-          <div className="bubble-demo">
-            {/* <StaticBubble onDisappear={() => setBtnVisible(true)} /> */}
-          </div>
-        </>
+        <SpriteImage basePath="/sprites/slideAnim" frameCount={4} speed={200} className="stars-animation" alt="stars tutorial animation" />
       )}
       {showBubble && (
         <StaticBubble onDisappear={() => setBtnVisible(true)} />
       )}
 
-      <img src={bossAnimImagePath} className="boss-animation" />
+      <SpriteImage basePath="/sprites/boss" frameCount={2} speed={300} className="boss-animation" alt="boss animation" />
 
       {btnVisible && (
-        <button onClick={() => {changeText(); playSound("next");}} className="menu-btn next-btn">
-          {/* <img src="/sprites/mainbutton.png" /> */}
+        <button onClick={() => { changeText(); playSound("next"); }} className="menu-btn next-btn">
           <span className="btn-text">Продолжить</span>
         </button>
       )}
-      {/* {!btnVisible && <span className="menu-btn next-btn test">Попробуй!</span>} */}
     </div>
   );
 }

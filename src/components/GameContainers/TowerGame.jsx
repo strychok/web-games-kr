@@ -1,29 +1,27 @@
 import { useState } from "react";
-
 import { StartScreen } from "../States/StartScreen";
 import { ConditionScreen } from "../States/ConditionScreen";
-import { EndGameScreen } from "../States/EndGameScreen";
 import { GenerateCondition } from "../gameEngine";
 import TowerGameContainer from "./GameTest";
 
-export function TowerGame({exitToMenu, checkPlayed}) {
-  const STATES = {
-    START: "start",
-    CONDITION: "condition",
-    GAME: "game",
-    END: "end",
-  };
+const STATES = {
+  START: "start",
+  CONDITION: "condition",
+  GAME: "game",
+  END: "end",
+};
 
+export function TowerGame({ exitToMenu, checkPlayed }) {
   const [gameState, setGameState] = useState(STATES.START);
   const [score, setScore] = useState(0);
   const [level, setLevel] = useState(1);
   const [key, setKey] = useState(0);
-  const [condition, setCondition] = useState(() =>
-      GenerateCondition({
-        level: 1,
-        game: "tower"
-      })
-    );
+  const [condition] = useState(() =>
+    GenerateCondition({
+      level: 1,
+      game: "tower"
+    })
+  );
 
   function StartGame() {
     setGameState(STATES.CONDITION);

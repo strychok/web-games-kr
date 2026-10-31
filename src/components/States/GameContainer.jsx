@@ -1,31 +1,12 @@
 import "./GameContainer.css";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useGameContainerLogic } from "../useGameLogic";
-import SwipeButton from "../UI/Button";
 import { DrawAnimateCharacter } from "../Person/DrawAnimateCharacter";
 import { Timer } from "../UI/Timer";
-import { Ui } from "../UI/BottomMenu";
-import Score from"../UI/Score";
-
+import Score from "../UI/Score";
 import { motion, AnimatePresence } from "framer-motion";
-import { EndGameScreen } from "./EndGameScreen";
 
-
-export default function GameContainer({condition, endgameFunction, wingameFunction}) {  
-  // console.log(endgameFunction);
-  // console.log(wingameFunction);
-  const [direction, setDirection] = useState(0);
-  const [move, setMove] = useState(false);
-  const [score, setScore] = useState(0);
-  const [comboIndex, setComboIndex] = useState(0);
-  // const flame_image_path = `/sprites/flame${comboIndex}.png`;
-  const levelCondition = condition["condition"];
-  const [comboVisible, setComboVisible] = useState(false);
-  const [comboValue, setComboValue] = useState(0);
-
-  const [showDialogue, setShowDialogue] = useState(false);
-  const [text, setText] = useState("");
-  const phrases = [
+const PHRASES = [
   "Мы свяжемся с вами.",
   "Спасибо, мы сообщим позже.",
   "Уточним детали и свяжемся.",
@@ -38,14 +19,26 @@ export default function GameContainer({condition, endgameFunction, wingameFuncti
   "Спасибо за интерес к нам."
 ];
 
-  const  {current, id, checkCharacter, nextCharacter, count} = useGameContainerLogic(levelCondition);
+export default function GameContainer({condition, endgameFunction, wingameFunction}) {  
+  const [direction, setDirection] = useState(0);
+  const [move, setMove] = useState(false);
+  const [score, setScore] = useState(0);
+  const [comboIndex, setComboIndex] = useState(0);
+  const levelCondition = condition["condition"];
+  const [comboVisible, setComboVisible] = useState(false);
+  const [comboValue, setComboValue] = useState(0);
+
+  const [showDialogue, setShowDialogue] = useState(false);
+  const [text, setText] = useState("");
+
+  const {current, id, checkCharacter, nextCharacter, count} = useGameContainerLogic(levelCondition);
 
   function handleSwipe(dir) {
     if (move) return;
 
     const { win, newCombo, newScore } = checkCharacter(dir);
 
-    const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+    const randomPhrase = PHRASES[Math.floor(Math.random() * PHRASES.length)];
     setText(randomPhrase);
     setShowDialogue(true);
 
@@ -53,39 +46,37 @@ export default function GameContainer({condition, endgameFunction, wingameFuncti
       setShowDialogue(false);
     }, 700);
     setScore(newScore);
-    if (newCombo > 3 && newCombo <=6){
+    if (newCombo > 3 && newCombo <= 6){
       setComboIndex(0);
       setComboVisible(true);
     } else if (newCombo > 6){
       setComboIndex(1);
-    }else if (newCombo > 9 ) {
+    } else if (newCombo > 9) {
       setComboIndex(2);
-    } else if (newCombo <=3){
+    } else if (newCombo <= 3){
       setComboIndex(0);
       setComboVisible(false);
     }
     setComboValue(newCombo);
-    // console.log(newCombo, comboIndex)
-
 
     if (win) {
-        endgameFunction(score);
-        console.log(score);
+      endgameFunction(newScore);
+      console.log("WIN score:", newScore);
     }
     setDirection(dir);
     setMove(true);
 
     setTimeout(() => {
-        nextCharacter();
-        setDirection(0);
-        setMove(false);
-      }, 600);
+      nextCharacter();
+      setDirection(0);
+      setMove(false);
+    }, 600);
   }
 
   return (
     <div className="main">
       <div className="ui-wrapper">
-        <img src="/sprites/ui.png" className="ui-img"></img>
+        <img src="/sprites/ui.png" className="ui-img" alt="ui" />
         <span className="score-text">Время:</span>
         <Timer endgameFunction={endgameFunction}></Timer>
         <Score score={score} comboIndex={comboIndex} success={count} quota={levelCondition.quota} comboVisible={comboVisible} combo={comboValue}></Score>
@@ -116,7 +107,7 @@ export default function GameContainer({condition, endgameFunction, wingameFuncti
           </motion.div>
         )}
       </AnimatePresence>
-        <img src="/sprites/front.png"></img>
+        <img src="/sprites/front.png" alt="desk" />
       </div>
       {/* <Ui personExperience={current.experience} success={count} quota={levelCondition.quota}></Ui> */}
     </div>

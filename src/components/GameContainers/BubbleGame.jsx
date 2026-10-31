@@ -1,20 +1,18 @@
 import { useState } from "react";
 import BubbleGameContainer from "../States/BubbleGameContainer";
-import { EndGameScreen } from "../States/EndGameScreen";
 import { GenerateCondition } from "../gameEngine";
 import { StartScreen } from "../States/StartScreen";
-import {BubbleConditionScreen} from "../States/BubbleConditionScreen";
-import {BubbleEndGameScreen} from "../States/BubbleEndgameScreen";
+import { BubbleConditionScreen } from "../States/BubbleConditionScreen";
 import "./BubbleGame.css";
 
-export function BubbleGame({exitToMenu, checkPlayed}) {
-  const STATES = {
-    START: "start",
-    CONDITION: "condition",
-    GAME: "game",
-    END: "end",
-  };
+const STATES = {
+  START: "start",
+  CONDITION: "condition",
+  GAME: "game",
+  END: "end",
+};
 
+export function BubbleGame({ exitToMenu, checkPlayed }) {
   const [gameState, setGameState] = useState(STATES.START);
   const [condition, setCondition] = useState(() =>
     GenerateCondition({
@@ -22,24 +20,20 @@ export function BubbleGame({exitToMenu, checkPlayed}) {
       game: "bubble"
     })
   );
-  const [level, setLevel] = useState(1);
   const [key, setKey] = useState(0);
-  const [score, setscore] = useState(0);
+  const [score, setScore] = useState(0);
 
   function StartGame() {
-
-    setCondition(condition);
     setGameState(STATES.CONDITION);
   }
-
 
   function StartRound() {
     setGameState(STATES.GAME);
     checkPlayed(0);
   }
+
   function EndGame(rating) {
-    setscore(rating);
-    console.log("HHFHIJSDFJKHD ", rating)
+    setScore(rating);
     setGameState(STATES.END);
   }
 
@@ -53,13 +47,11 @@ export function BubbleGame({exitToMenu, checkPlayed}) {
     setCondition(newCondition);
     setGameState(STATES.CONDITION);
   }
-  console.log(gameState);
 
   return (
     <div className="bubble-game">
-      
       {gameState === STATES.START && (
-        <StartScreen onClick={StartGame} onMenu={exitToMenu} game={"bubble"}/>
+        <StartScreen onClick={StartGame} onMenu={exitToMenu} game="bubble" />
       )}
 
       {gameState === STATES.CONDITION && (
@@ -78,9 +70,8 @@ export function BubbleGame({exitToMenu, checkPlayed}) {
       )}
 
       {gameState === STATES.END && (
-        <StartScreen onClick={RestartGame} score={score} onMenu={exitToMenu} game={"bubble"}/>
+        <StartScreen onClick={RestartGame} score={score} onMenu={exitToMenu} game="bubble" />
       )}
-
     </div>
   );
 }
